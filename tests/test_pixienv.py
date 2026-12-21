@@ -437,7 +437,7 @@ def test_is_leaked_env_var_scrubs_build_env_but_keeps_sccache_backend_vars():
     assert pixienv.is_leaked_env_var("CARGO_INCREMENTAL")
     assert not pixienv.is_leaked_env_var("RUSTC_WRAPPER")
     assert not pixienv.is_leaked_env_var("SCCACHE_DIR")
-    assert not pixienv.is_leaked_env_var("SCCACHE_GCS_KEY")
+    assert not pixienv.is_leaked_env_var("SCCACHE_R2_KEY")
 
 
 def test_scrub_env_filters_on_the_predicate_and_returns_a_fresh_dict():
