@@ -107,7 +107,7 @@ ENDPOINT_SECRETS: dict[str, tuple[str, ...]] = {
 TESTPYPI_SECRET: str = "TESTPYPI_TOKEN"
 
 #: Tolerated with no requiring entry: never orphaned, never demanded.
-TOLERATED: tuple[str, ...] = ("SCCACHE_GCS_KEY", "RELEASE_TOKEN")
+TOLERATED: tuple[str, ...] = ("SCCACHE_R2_KEY", "RELEASE_TOKEN")
 
 
 @dataclass(frozen=True)

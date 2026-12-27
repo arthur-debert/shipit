@@ -266,7 +266,7 @@ def test_scrub_tree_env_drops_leaked_build_env_keeps_sccache_backend_vars():
         "SCCACHE_BASEDIRS": "/parent/tree",
         "CARGO_INCREMENTAL": "0",
         "RUSTC_WRAPPER": "/usr/bin/sccache",
-        "SCCACHE_GCS_KEY": "creds",
+        "SCCACHE_R2_KEY": "creds",
     }
 
     scrubbed = launch.scrub_tree_env(env)
@@ -274,7 +274,7 @@ def test_scrub_tree_env_drops_leaked_build_env_keeps_sccache_backend_vars():
     assert scrubbed == {
         "PATH": "/bin",
         "RUSTC_WRAPPER": "/usr/bin/sccache",
-        "SCCACHE_GCS_KEY": "creds",
+        "SCCACHE_R2_KEY": "creds",
     }
 
 

@@ -156,7 +156,7 @@ def test_reviewer_declared_app_secrets_are_not_orphans():
 def test_tolerated_names_are_never_orphans():
     sources = _sources(
         "[secrets]\n"
-        'SCCACHE_GCS_KEY = { doppler = "SCCACHE_GCS_KEY" }\n'
+        'SCCACHE_R2_KEY = { doppler = "SCCACHE_R2_KEY" }\n'
         'RELEASE_TOKEN = { env = "GH_TOKEN", optional = true }\n'
     )
     assert secretreq.orphans((), sources) == ()

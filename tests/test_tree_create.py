@@ -677,12 +677,12 @@ def test_provision_env_scrubs_leaked_parent_build_env(monkeypatch):
     monkeypatch.setenv("CARGO_TARGET_DIR", "/parent/tree/target")
     monkeypatch.setenv("SCCACHE_BASEDIRS", "/parent/tree")
     monkeypatch.setenv("CARGO_INCREMENTAL", "0")
-    monkeypatch.setenv("SCCACHE_GCS_KEY", "creds")
+    monkeypatch.setenv("SCCACHE_R2_KEY", "creds")
     env = create_mod.provision_env()
     assert "CARGO_TARGET_DIR" not in env
     assert "SCCACHE_BASEDIRS" not in env
     assert "CARGO_INCREMENTAL" not in env
-    assert env["SCCACHE_GCS_KEY"] == "creds"
+    assert env["SCCACHE_R2_KEY"] == "creds"
 
 
 def test_provision_fails_closed_when_base_is_pinless(tmp_path: Path, monkeypatch):
